@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MedCare Hospital — Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Fraunces:wght@600;700&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<style>
+  :root {
+    --brand:       #0c3a4a;
+    --brand-mid:   #145369;
+    --brand-light: #1e7090;
+    --accent:      #00c9a0;
+    --accent-soft: #e6faf6;
+    --surface:     #f7f9fc;
+    --card:        #ffffff;
+    --border:      #e4e8ef;
+    --text:        #111827;
+    --muted:       #6b7280;
+    --pill-r:      20px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── Sidebar ── */
+  #sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background: var(--brand);
+    position: fixed;
+    top: 0; left: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: transform .25s ease;
+  }
+
+  .sb-brand {
+    padding: 20px 18px 16px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .sb-logo-box {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    border: 1.5px solid rgba(255,255,255,.25);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 16px;
+    flex-shrink: 0;
+  }
+  .sb-name { font-size: 14px; font-weight: 600; color: #fff; letter-spacing: .2px; }
+  .sb-sub  { font-size: 10.5px; color: rgba(255,255,255,.38); margin-left: 44px; margin-top: 2px; }
+
+  .sb-section {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.28);
+    padding: 16px 18px 5px;
+  }
+
+  .nav-link.sb-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: rgba(255,255,255,.6);
+    font-size: 13px;
+    transition: background .15s, color .15s;
+    margin: 1px 8px;
+    text-decoration: none;
+  }
+  .nav-link.sb-link:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .nav-link.sb-link.active { background: rgba(255,255,255,.14); color: #fff; font-weight: 500; }
+  .nav-link.sb-link i { font-size: 15px; flex-shrink: 0; width: 16px; text-align: center; }
+  .nav-link.sb-link .sb-badge {
+    margin-left: auto;
+    background: rgba(255,255,255,.13);
+    color: rgba(255,255,255,.8);
+    font-size: 10px;
+    padding: 1px 8px;
+    border-radius: 20px;
+  }
+
+  .sb-footer {
+    margin-top: auto;
+    padding: 14px 18px;
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
+  .sb-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.14);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; color: #fff;
+    flex-shrink: 0;
+  }
+  .sb-admin-name { font-size: 12.5px; font-weight: 500; color: #fff; line-height: 1.2; }
+  .sb-admin-role { font-size: 10px; color: rgba(255,255,255,.38); }
+
+  /* ── Topbar ── */
+  #topbar {
+    position: fixed;
+    top: 0; left: 240px;
+    right: 0;
+    height: 58px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center;
+    padding: 0 24px;
+    z-index: 90;
+  }
+  .topbar-title { font-size: 16px; font-weight: 500; color: var(--text); }
+  .topbar-date  { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+
+  .search-box {
+    display: flex; align-items: center; gap: 7px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0 12px;
+    height: 36px;
+    background: var(--surface);
+    font-size: 12.5px;
+    color: var(--text);
+    width: 210px;
+  }
+  .search-box i { color: #9ca3af; font-size: 13px; }
+  .search-box input {
+    border: none; outline: none;
+    background: transparent;
+    font-size: 12.5px;
+    color: var(--text);
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .notif-btn {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    position: relative;
+    color: var(--muted);
+    font-size: 17px;
+    transition: background .15s;
+    text-decoration: none;
+  }
+  .notif-btn:hover { background: var(--surface); }
+  .notif-dot {
+    width: 7px; height: 7px;
+    background: #ef4444;
+    border-radius: 50%;
+    position: absolute; top: 6px; right: 7px;
+    border: 1.5px solid #fff;
+  }
+
+  /* ── Content ── */
+  #content {
+    margin-left: 240px;
+    padding-top: 58px;
+    min-height: 100vh;
+  }
+  .content-inner { padding: 24px; }
+
+  /* ── Page show/hide via :target ── */
+  .page { display: none; }
+  .page:target { display: block; }
+  #page-dashboard { display: block; }
+  #page-dashboard:target ~ #page-dashboard-default { display: none; }
+
+  /* Default visible page — pure CSS trick */
+  :target { display: block; }
+  /* Reset all pages hidden, target shown */
+  #page-dashboard,
+  #page-departments,
+  #page-doctors,
+  #page-patients,
+  #page-appointments {
+    display: none;
+  }
+  /* Show dashboard by default when no target */
+  body:not(:has(:target)) #page-dashboard,
+  #page-dashboard:target,
+  #page-departments:target,
+  #page-doctors:target,
+  #page-patients:target,
+  #page-appointments:target {
+    display: block;
+  }
+
+  /* Highlight active nav via :target */
+  #page-dashboard:target ~ * .link-dashboard,
+  body:not(:has(:target)) .link-dashboard { background: rgba(255,255,255,.14); color: #fff; font-weight: 500; }
+  #page-departments:target ~ * .link-departments { background: rgba(255,255,255,.14); color: #fff; font-weight: 500; }
+  #page-doctors:target ~ * .link-doctors       { background: rgba(255,255,255,.14); color: #fff; font-weight: 500; }
+  #page-patients:target ~ * .link-patients     { background: rgba(255,255,255,.14); color: #fff; font-weight: 500; }
+  #page-appointments:target ~ * .link-appointments { background: rgba(255,255,255,.14); color: #fff; font-weight: 500; }
+
+  /* ── Stat cards ── */
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .stat-icon {
+    width: 46px; height: 46px;
+    border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .stat-icon.blue   { background: #EFF6FF; color: #1d4ed8; }
+  .stat-icon.teal   { background: #ECFDF5; color: #065f46; }
+  .stat-icon.amber  { background: #FFFBEB; color: #92400e; }
+  .stat-label { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+  .stat-val   { font-size: 26px; font-weight: 600; color: var(--text); line-height: 1; font-family: 'Fraunces', serif; }
+  .stat-trend { font-size: 12px; margin-top: 4px; }
+  .trend-up   { color: #065f46; }
+  .trend-warn { color: #92400e; }
+
+  /* ── Section headers ── */
+  .section-title { font-size: 15px; font-weight: 500; color: var(--text); }
+  .section-sub   { font-size: 12px; color: #9ca3af; margin-top: 2px; }
+
+  /* ── Table card ── */
+  .table-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .table-card table { width: 100%; border-collapse: collapse; }
+  .table-card thead tr { background: #f9fafb; }
+  .table-card th {
+    font-size: 11.5px; font-weight: 500;
+    color: var(--muted);
+    padding: 11px 14px;
+    text-align: left;
+    letter-spacing: .3px;
+    border-bottom: 1px solid var(--border);
+  }
+  .table-card td {
+    font-size: 13px;
+    color: var(--text);
+    padding: 11px 14px;
+    border-top: 1px solid #f3f4f6;
+    vertical-align: middle;
+  }
+  .table-card tr:hover td { background: #f9fafb; }
+
+  /* ── Avatar ── */
+  .av {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 600;
+    flex-shrink: 0;
+  }
+  .av-blue   { background: #DBEAFE; color: #1e40af; }
+  .av-teal   { background: #D1FAE5; color: #065f46; }
+  .av-purple { background: #EDE9FE; color: #5b21b6; }
+  .av-coral  { background: #FFE4E6; color: #9f1239; }
+  .av-amber  { background: #FEF3C7; color: #92400e; }
+  .av-green  { background: #DCFCE7; color: #166534; }
+
+  /* ── Status pills ── */
+  .pill {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .pill-confirmed  { background: #D1FAE5; color: #065f46; }
+  .pill-pending    { background: #FEF3C7; color: #92400e; }
+  .pill-cancelled  { background: #FEE2E2; color: #991b1b; }
+  .pill-active     { background: #D1FAE5; color: #065f46; }
+  .pill-inactive   { background: #F3F4F6; color: #4b5563; }
+  .pill-available  { background: #D1FAE5; color: #065f46; }
+  .pill-leave      { background: #FEF3C7; color: #92400e; }
+  .pill-inpatient  { background: #DBEAFE; color: #1e40af; }
+  .pill-outpatient { background: #F3F4F6; color: #4b5563; }
+
+  /* ── Buttons / controls ── */
+  .btn-brand {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 18px;
+    background: var(--brand);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px; font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity .15s;
+  }
+  .btn-brand:hover { opacity: .88; color: #fff; }
+
+  .filter-select {
+    font-size: 12.5px;
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    color: #374151;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+  }
+
+  .action-link {
+    color: #1d4ed8;
+    font-size: 12.5px;
+    font-family: 'DM Sans', sans-serif;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: none;
+  }
+  .action-link:hover { text-decoration: underline; color: #1d4ed8; }
+  .action-link.danger { color: #991b1b; }
+  .action-link.danger:hover { color: #991b1b; }
+
+  .page-title { font-size: 20px; font-weight: 600; color: var(--text); font-family: 'Fraunces', serif; }
+  .page-desc  { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+  .view-btn {
+    font-size: 12.5px; color: #1d4ed8;
+    background: none; border: none;
+    cursor: pointer; text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .view-btn:hover { text-decoration: underline; color: #1d4ed8; }
+</style>
+</head>
+<body>
+
+<!-- Pages must come BEFORE sidebar/topbar for CSS :target sibling tricks -->
+<div id="page-dashboard"   class="page"></div>
+<div id="page-departments" class="page"></div>
+<div id="page-doctors"     class="page"></div>
+<div id="page-patients"    class="page"></div>
+<div id="page-appointments"class="page"></div>
+
+<!-- ══ Sidebar ══ -->
+<nav id="sidebar">
+  <div class="sb-brand">
+    <div class="d-flex align-items-center gap-2">
+      <div class="sb-logo-box"><i class="bi bi-plus-circle"></i></div>
+      <span class="sb-name">MedCare Hospital</span>
+    </div>
+    <div class="sb-sub">Admin Portal</div>
+  </div>
+
+  <div class="flex-grow-1 py-2">
+    <div class="sb-section">Main</div>
+    <a href="" class="nav-link sb-link link-dashboard">
+      <i class="bi bi-grid-1x2"></i>
+      <span>Dashboard</span>
+    </a>
+
+    <div class="sb-section">Management</div>
+    <a href="{% url 'department'%}" class="nav-link sb-link link-departments">
+      <i class="bi bi-building"></i>
+      <span>Departments</span>
+      <span class="sb-badge">8</span>
+    </a>
+    <a href="#page-doctors" class="nav-link sb-link link-doctors">
+      <i class="bi bi-person-badge"></i>
+      <span>Doctors</span>
+      <span class="sb-badge">12</span>
+    </a>
+    <a href="#page-patients" class="nav-link sb-link link-patients">
+      <i class="bi bi-people"></i>
+      <span>Patients</span>
+      <span class="sb-badge">248</span>
+    </a>
+    <a href="#page-appointments" class="nav-link sb-link link-appointments">
+      <i class="bi bi-calendar3"></i>
+      <span>Appointments</span>
+      <span class="sb-badge">38</span>
+    </a>
+  </div>
+
+  <div class="sb-footer">
+    <div class="d-flex align-items-center gap-2">
+      <div class="sb-avatar">AD</div>
+      <div>
+        <div class="sb-admin-name">Admin User</div>
+        <div class="sb-admin-role">Super Admin</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ Topbar ══ -->
+<div id="topbar">
+  <div class="me-auto">
+    <div class="topbar-title">Dashboard overview</div>
+    <div class="topbar-date">Monday, 6 April 2026</div>
+  </div>
+  <div class="d-flex align-items-center gap-2">
+    <div class="search-box">
+      <i class="bi bi-search"></i>
+      <input type="text" placeholder="Search patients, doctors…"/>
+    </div>
+    <a href="#" class="notif-btn">
+      <i class="bi bi-bell"></i>
+      <span class="notif-dot"></span>
+    </a>
+  </div>
+</div>
+
+<!-- ══ Main content ══ -->
+<div id="content">
+  <div class="content-inner">
+
+    <!-- ── Dashboard page ── -->
+    <div id="dash-content">
+
+      <!-- Stat cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="bi bi-people-fill"></i></div>
+            <div>
+              <div class="stat-label">Total patients</div>
+              <div class="stat-val">2,481</div>
+              <div class="stat-trend trend-up">↑ +34 this month</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card">
+            <div class="stat-icon teal"><i class="bi bi-person-badge-fill"></i></div>
+            <div>
+              <div class="stat-label">Total doctors</div>
+              <div class="stat-val">120</div>
+              <div class="stat-trend trend-up">↑ +2 this month</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card">
+            <div class="stat-icon amber"><i class="bi bi-calendar-check-fill"></i></div>
+            <div>
+              <div class="stat-label">Today's appointments</div>
+              <div class="stat-val">38</div>
+              <div class="stat-trend trend-warn">9 pending confirmation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's appointments table -->
+      <div class="d-flex align-items-end justify-content-between mb-3">
+        <div>
+          <div class="section-title">Today's appointments</div>
+          <div class="section-sub">6 April 2026 — 38 total scheduled</div>
+        </div>
+        <a href="#page-appointments" class="view-btn">View all →</a>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:19%">Patient</th>
+              <th style="width:18%">Doctor</th>
+              <th style="width:16%">Department</th>
+              <th style="width:11%">Time</th>
+              <th style="width:16%">Type</th>
+              <th style="width:20%">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-blue">RK</div>Rahul Kumar</div></td><td>Dr. Priya Nair</td><td>Cardiology</td><td>09:00 AM</td><td>Consultation</td><td><span class="pill pill-confirmed">Confirmed</span></td></tr>
+            <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-teal">SM</div>Sara Menon</div></td><td>Dr. Arun Pillai</td><td>Neurology</td><td>09:30 AM</td><td>Follow-up</td><td><span class="pill pill-confirmed">Confirmed</span></td></tr>
+            <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-purple">JT</div>James Thomas</div></td><td>Dr. Fathima Ali</td><td>Orthopaedics</td><td>10:00 AM</td><td>Consultation</td><td><span class="pill pill-pending">Pending</span></td></tr>
+            <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-coral">AV</div>Anjali Varma</div></td><td>Dr. Suresh Babu</td><td>Paediatrics</td><td>10:30 AM</td><td>Vaccination</td><td><span class="pill pill-confirmed">Confirmed</span></td></tr>
+            <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-amber">MR</div>Mohammed Rafi</div></td><td>Dr. Lekha Mohan</td><td>Dermatology</td><td>11:00 AM</td><td>Follow-up</td><td><span class="pill pill-cancelled">Cancelled</span></td></tr>
+            <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-teal">DK</div>Divya Krishnan</div></td><td>Dr. Priya Nair</td><td>Cardiology</td><td>11:30 AM</td><td>ECG Review</td><td><span class="pill pill-pending">Pending</span></td></tr>
+            <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-blue">NP</div>Nisha Patel</div></td><td>Dr. Arun Pillai</td><td>Neurology</td><td>12:00 PM</td><td>MRI Review</td><td><span class="pill pill-confirmed">Confirmed</span></td></tr>
+            <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-green">BS</div>Biju Soman</div></td><td>Dr. Meena Raj</td><td>General Surgery</td><td>12:30 PM</td><td>Pre-op</td><td><span class="pill pill-pending">Pending</span></td></tr>
+            <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-purple">LG</div>Lakshmi G.</div></td><td>Dr. Vinod Kumar</td><td>Radiology</td><td>02:00 PM</td><td>Scan Review</td><td><span class="pill pill-confirmed">Confirmed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ Pages rendered via :target — content lives inside anchored sections ══ -->
+
+<!-- Departments page -->
+<style>
+  /* Page content panels — shown via :target on the shell divs above using CSS display trick.
+     Since sibling selectors can't reach forward, we use a different approach:
+     each page's actual content is shown/hidden via the :target state of the hash anchor. */
+
+  /* When a management page is targeted, hide dashboard content */
+  #page-departments:target ~ #content #dash-content,
+  #page-doctors:target ~ #content #dash-content,
+  #page-patients:target ~ #content #dash-content,
+  #page-appointments:target ~ #content #dash-content { display: none; }
+
+  
+  #page-departments:target ~ #content #sec-departments,
+  #page-doctors:target ~ #content #sec-doctors,
+  #page-patients:target ~ #content #sec-patients,
+  #page-appointments:target ~ #content #sec-appointments { display: block; }
+
+  #sec-   s, #sec-doctors, #sec-patients, #sec-appointments { display: none; }
+
+  
+  #page-dashboard:target ~ #content #dash-content { display: block; }
+</style>
+
+<div id="sec-departments"></div>
+<div id="sec-doctors"></div>
+<div id="sec-patients"></div>
+<div id="sec-appointments"></div>
+
+
+<style>
+  
+  .mgmt-panel { display: none; }
+
+  #page-departments:target ~ #content .panel-departments,
+  #page-doctors:target     ~ #content .panel-doctors,
+  #page-patients:target    ~ #content .panel-patients,
+  #page-appointments:target ~ #content .panel-appointments { display: block; }
+
+  
+  #page-departments:target ~ #content #dash-content,
+  #page-doctors:target     ~ #content #dash-content,
+  #page-patients:target    ~ #content #dash-content,
+  #page-appointments:target ~ #content #dash-content { display: none; }
+
+  
+  body:not(:has(:target)) #dash-content { display: block; }
+  #page-dashboard:target   ~ #content #dash-content { display: block; }
+
+  
+  #page-departments:target ~ #topbar .topbar-title::after { content: 'Department management'; }
+  #page-doctors:target     ~ #topbar .topbar-title::after { content: 'Doctor management'; }
+  #page-patients:target    ~ #topbar .topbar-title::after { content: 'Patient management'; }
+  #page-appointments:target ~ #topbar .topbar-title::after { content: 'Appointment management'; }
+
+  #page-departments:target ~ #topbar .topbar-title,
+  #page-doctors:target     ~ #topbar .topbar-title,
+  #page-patients:target    ~ #topbar .topbar-title,
+  #page-appointments:target ~ #topbar .topbar-title { font-size: 0; }
+
+  #page-departments:target ~ #topbar .topbar-title::after,
+  #page-doctors:target     ~ #topbar .topbar-title::after,
+  #page-patients:target    ~ #topbar .topbar-title::after,
+  #page-appointments:target ~ #topbar .topbar-title::after { font-size: 16px; }
+</style>
+
+<!-- ── Departments panel ── -->
+<div class="mgmt-panel panel-departments" style="display:none"><!-- filled below --></div>
+
+<!-- All panels injected into content-inner via real HTML (since CSS can't create content) -->
+<!-- We append these panels inside content via a wrapper trick -->
+
+</div><!-- close content-inner -->
+</div><!-- close content -->
+
+<!-- ══ Actual page panels — appended directly ══ -->
+<style>
+  /* panels are children of content-inner-2 which is shown/hidden per target */
+  .page-panel { display: none; padding: 24px; }
+  #page-departments:target ~ #content2 .panel-departments,
+  #page-doctors:target     ~ #content2 .panel-doctors,
+  #page-patients:target    ~ #content2 .panel-patients,
+  #page-appointments:target ~ #content2 .panel-appointments { display: block; }
+</style>
+
+<div id="content2" style="margin-left:240px; padding-top:58px; min-height:100vh;">
+
+  <!-- ── Departments ── -->
+  <div class="page-panel panel-departments">
+    <div class="mb-1 page-title">Department management</div>
+    <div class="page-desc mb-4">Manage hospital departments, heads, and bed allocations.</div>
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div class="d-flex gap-2">
+        <select class="filter-select"><option>All departments</option><option>Active</option><option>Inactive</option></select>
+      </div>
+      <a href="#" class="btn-brand"><i class="bi bi-plus-lg"></i> Add department</a>
+    </div>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%">Department</th>
+            <th style="width:20%">Head of dept.</th>
+            <th style="width:12%">Doctors</th>
+            <th style="width:10%">Beds</th>
+            <th style="width:14%">Status</th>
+            <th style="width:22%">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Cardiology</td><td>Dr. Priya Nair</td><td>14</td><td>40</td><td><span class="pill pill-active">Active</span></td><td><a href="#" class="action-link">Edit</a> &nbsp; <a href="#" class="action-link danger">Delete</a></td></tr>
+          <tr><td>Neurology</td><td>Dr. Arun Pillai</td><td>10</td><td>30</td><td><span class="pill pill-active">Active</span></td><td><a href="#" class="action-link">Edit</a> &nbsp; <a href="#" class="action-link danger">Delete</a></td></tr>
+          <tr><td>Orthopaedics</td><td>Dr. Fathima Ali</td><td>12</td><td>35</td><td><span class="pill pill-active">Active</span></td><td><a href="#" class="action-link">Edit</a> &nbsp; <a href="#" class="action-link danger">Delete</a></td></tr>
+          <tr><td>Paediatrics</td><td>Dr. Suresh Babu</td><td>9</td><td>25</td><td><span class="pill pill-active">Active</span></td><td><a href="#" class="action-link">Edit</a> &nbsp; <a href="#" class="action-link danger">Delete</a></td></tr>
+          <tr><td>Dermatology</td><td>Dr. Lekha Mohan</td><td>6</td><td>15</td><td><span class="pill pill-active">Active</span></td><td><a href="#" class="action-link">Edit</a> &nbsp; <a href="#" class="action-link danger">Delete</a></td></tr>
+          <tr><td>Radiology</td><td>Dr. Vinod Kumar</td><td>8</td><td>10</td><td><span class="pill pill-inactive">Inactive</span></td><td><a href="#" class="action-link">Edit</a> &nbsp; <a href="#" class="action-link danger">Delete</a></td></tr>
+          <tr><td>General Surgery</td><td>Dr. Meena Raj</td><td>15</td><td>50</td><td><span class="pill pill-active">Active</span></td><td><a href="#" class="action-link">Edit</a> &nbsp; <a href="#" class="action-link danger">Delete</a></td></tr>
+          <tr><td>Gynaecology</td><td>Dr. Sindhu Thomas</td><td>7</td><td>20</td><td><span class="pill pill-active">Active</span></td><td><a href="#" class="action-link">Edit</a> &nbsp; <a href="#" class="action-link danger">Delete</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── Doctors ── -->
+  <div class="page-panel panel-doctors">
+    <div class="mb-1 page-title">Doctor management</div>
+    <div class="page-desc mb-4">View and manage all registered doctors and their schedules.</div>
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div class="d-flex gap-2">
+        <select class="filter-select"><option>All departments</option><option>Cardiology</option><option>Neurology</option><option>Orthopaedics</option><option>Paediatrics</option></select>
+        <select class="filter-select"><option>All availability</option><option>Available</option><option>On leave</option></select>
+      </div>
+      <a href="#" class="btn-brand"><i class="bi bi-plus-lg"></i> Add doctor</a>
+    </div>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%">Name</th>
+            <th style="width:17%">Specialisation</th>
+            <th style="width:15%">Department</th>
+            <th style="width:16%">Phone</th>
+            <th style="width:13%">Availability</th>
+            <th style="width:19%">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-teal">PN</div>Dr. Priya Nair</div></td><td>Cardiologist</td><td>Cardiology</td><td>+91 98400 11111</td><td><span class="pill pill-available">Available</span></td><td><a href="#" class="action-link">View profile</a> &nbsp; <a href="#" class="action-link">Edit</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-blue">AP</div>Dr. Arun Pillai</div></td><td>Neurologist</td><td>Neurology</td><td>+91 98400 22222</td><td><span class="pill pill-available">Available</span></td><td><a href="#" class="action-link">View profile</a> &nbsp; <a href="#" class="action-link">Edit</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-coral">FA</div>Dr. Fathima Ali</div></td><td>Orthopaedic</td><td>Orthopaedics</td><td>+91 98400 33333</td><td><span class="pill pill-leave">On leave</span></td><td><a href="#" class="action-link">View profile</a> &nbsp; <a href="#" class="action-link">Edit</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-amber">SB</div>Dr. Suresh Babu</div></td><td>Paediatrician</td><td>Paediatrics</td><td>+91 98400 44444</td><td><span class="pill pill-available">Available</span></td><td><a href="#" class="action-link">View profile</a> &nbsp; <a href="#" class="action-link">Edit</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-purple">LM</div>Dr. Lekha Mohan</div></td><td>Dermatologist</td><td>Dermatology</td><td>+91 98400 55555</td><td><span class="pill pill-available">Available</span></td><td><a href="#" class="action-link">View profile</a> &nbsp; <a href="#" class="action-link">Edit</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-teal">VK</div>Dr. Vinod Kumar</div></td><td>Radiologist</td><td>Radiology</td><td>+91 98400 66666</td><td><span class="pill pill-leave">On leave</span></td><td><a href="#" class="action-link">View profile</a> &nbsp; <a href="#" class="action-link">Edit</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-green">MR</div>Dr. Meena Raj</div></td><td>General Surgeon</td><td>General Surgery</td><td>+91 98400 77777</td><td><span class="pill pill-available">Available</span></td><td><a href="#" class="action-link">View profile</a> &nbsp; <a href="#" class="action-link">Edit</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-blue">ST</div>Dr. Sindhu Thomas</div></td><td>Gynaecologist</td><td>Gynaecology</td><td>+91 98400 88888</td><td><span class="pill pill-available">Available</span></td><td><a href="#" class="action-link">View profile</a> &nbsp; <a href="#" class="action-link">Edit</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── Patients ── -->
+  <div class="page-panel panel-patients">
+    <div class="mb-1 page-title">Patient management</div>
+    <div class="page-desc mb-4">Manage all registered patient records and medical history.</div>
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div class="d-flex gap-2">
+        <select class="filter-select"><option>All patients</option><option>Inpatient</option><option>Outpatient</option></select>
+        <select class="filter-select"><option>All departments</option><option>Cardiology</option><option>Neurology</option></select>
+      </div>
+      <a href="#" class="btn-brand"><i class="bi bi-plus-lg"></i> Add patient</a>
+    </div>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%">Name</th>
+            <th style="width:7%">Age</th>
+            <th style="width:8%">Gender</th>
+            <th style="width:15%">Condition</th>
+            <th style="width:16%">Doctor</th>
+            <th style="width:13%">Admitted</th>
+            <th style="width:12%">Type</th>
+            <th style="width:11%">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-blue">RK</div>Rahul Kumar</div></td><td>42</td><td>Male</td><td>Hypertension</td><td>Dr. Priya Nair</td><td>01 Apr 2026</td><td><span class="pill pill-inpatient">Inpatient</span></td><td><a href="#" class="action-link">View</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-teal">SM</div>Sara Menon</div></td><td>35</td><td>Female</td><td>Migraine</td><td>Dr. Arun Pillai</td><td>03 Apr 2026</td><td><span class="pill pill-outpatient">Outpatient</span></td><td><a href="#" class="action-link">View</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-purple">JT</div>James Thomas</div></td><td>58</td><td>Male</td><td>Knee injury</td><td>Dr. Fathima Ali</td><td>02 Apr 2026</td><td><span class="pill pill-inpatient">Inpatient</span></td><td><a href="#" class="action-link">View</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-coral">AV</div>Anjali Varma</div></td><td>6</td><td>Female</td><td>Vaccination</td><td>Dr. Suresh Babu</td><td>06 Apr 2026</td><td><span class="pill pill-outpatient">Outpatient</span></td><td><a href="#" class="action-link">View</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-amber">MR</div>Mohammed Rafi</div></td><td>29</td><td>Male</td><td>Eczema</td><td>Dr. Lekha Mohan</td><td>05 Apr 2026</td><td><span class="pill pill-outpatient">Outpatient</span></td><td><a href="#" class="action-link">View</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-teal">DK</div>Divya Krishnan</div></td><td>51</td><td>Female</td><td>Arrhythmia</td><td>Dr. Priya Nair</td><td>04 Apr 2026</td><td><span class="pill pill-inpatient">Inpatient</span></td><td><a href="#" class="action-link">View</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-blue">NP</div>Nisha Patel</div></td><td>44</td><td>Female</td><td>Brain tumour</td><td>Dr. Arun Pillai</td><td>31 Mar 2026</td><td><span class="pill pill-inpatient">Inpatient</span></td><td><a href="#" class="action-link">View</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-green">BS</div>Biju Soman</div></td><td>63</td><td>Male</td><td>Appendicitis</td><td>Dr. Meena Raj</td><td>05 Apr 2026</td><td><span class="pill pill-inpatient">Inpatient</span></td><td><a href="#" class="action-link">View</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-purple">LG</div>Lakshmi G.</div></td><td>38</td><td>Female</td><td>Thyroid nodule</td><td>Dr. Vinod Kumar</td><td>06 Apr 2026</td><td><span class="pill pill-outpatient">Outpatient</span></td><td><a href="#" class="action-link">View</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── Appointments ── -->
+  <div class="page-panel panel-appointments">
+    <div class="mb-1 page-title">Appointment management</div>
+    <div class="page-desc mb-4">Track, schedule, and manage all hospital appointments.</div>
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div class="d-flex gap-2 flex-wrap">
+        <select class="filter-select"><option>All dates</option><option>Today</option><option>This week</option><option>This month</option></select>
+        <select class="filter-select"><option>All status</option><option>Confirmed</option><option>Pending</option><option>Cancelled</option></select>
+        <select class="filter-select"><option>All departments</option><option>Cardiology</option><option>Neurology</option><option>Orthopaedics</option></select>
+      </div>
+      <a href="#" class="btn-brand"><i class="bi bi-plus-lg"></i> New appointment</a>
+    </div>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%">Patient</th>
+            <th style="width:16%">Doctor</th>
+            <th style="width:13%">Department</th>
+            <th style="width:11%">Date</th>
+            <th style="width:9%">Time</th>
+            <th style="width:12%">Type</th>
+            <th style="width:12%">Status</th>
+            <th style="width:11%">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-blue">RK</div>Rahul Kumar</div></td><td>Dr. Priya Nair</td><td>Cardiology</td><td>06 Apr 2026</td><td>09:00 AM</td><td>Consultation</td><td><span class="pill pill-confirmed">Confirmed</span></td><td><a href="#" class="action-link">Edit</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-teal">SM</div>Sara Menon</div></td><td>Dr. Arun Pillai</td><td>Neurology</td><td>06 Apr 2026</td><td>09:30 AM</td><td>Follow-up</td><td><span class="pill pill-confirmed">Confirmed</span></td><td><a href="#" class="action-link">Edit</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-purple">JT</div>James Thomas</div></td><td>Dr. Fathima Ali</td><td>Orthopaedics</td><td>06 Apr 2026</td><td>10:00 AM</td><td>Consultation</td><td><span class="pill pill-pending">Pending</span></td><td><a href="#" class="action-link">Edit</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-coral">AV</div>Anjali Varma</div></td><td>Dr. Suresh Babu</td><td>Paediatrics</td><td>06 Apr 2026</td><td>10:30 AM</td><td>Vaccination</td><td><span class="pill pill-confirmed">Confirmed</span></td><td><a href="#" class="action-link">Edit</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-amber">MR</div>Mohammed Rafi</div></td><td>Dr. Lekha Mohan</td><td>Dermatology</td><td>06 Apr 2026</td><td>11:00 AM</td><td>Follow-up</td><td><span class="pill pill-cancelled">Cancelled</span></td><td><a href="#" class="action-link">Edit</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-teal">DK</div>Divya Krishnan</div></td><td>Dr. Priya Nair</td><td>Cardiology</td><td>06 Apr 2026</td><td>11:30 AM</td><td>ECG Review</td><td><span class="pill pill-pending">Pending</span></td><td><a href="#" class="action-link">Edit</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-blue">NP</div>Nisha Patel</div></td><td>Dr. Arun Pillai</td><td>Neurology</td><td>06 Apr 2026</td><td>12:00 PM</td><td>MRI Review</td><td><span class="pill pill-confirmed">Confirmed</span></td><td><a href="#" class="action-link">Edit</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-green">BS</div>Biju Soman</div></td><td>Dr. Meena Raj</td><td>General Surgery</td><td>07 Apr 2026</td><td>08:30 AM</td><td>Pre-op</td><td><span class="pill pill-pending">Pending</span></td><td><a href="#" class="action-link">Edit</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-purple">LG</div>Lakshmi G.</div></td><td>Dr. Vinod Kumar</td><td>Radiology</td><td>07 Apr 2026</td><td>10:00 AM</td><td>Scan Review</td><td><span class="pill pill-confirmed">Confirmed</span></td><td><a href="#" class="action-link">Edit</a></td></tr>
+          <tr><td><div class="d-flex align-items-center gap-2"><div class="av av-blue">ST</div>Sindhu Thomas</div></td><td>Dr. Sindhu Thomas</td><td>Gynaecology</td><td>08 Apr 2026</td><td>09:00 AM</td><td>Check-up</td><td><span class="pill pill-pending">Pending</span></td><td><a href="#" class="action-link">Edit</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /content2 -->
+
+</body>
+</html>

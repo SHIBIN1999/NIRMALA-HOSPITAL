@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sidebar Example</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 220px;
+      height: 100%;
+      background-color: #333;
+      padding-top: 20px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: white;
+      padding: 12px;
+      text-decoration: none;
+    }
+
+    .sidebar a:hover {
+      background-color: #575757;
+    }
+
+    /* Main content */
+    .content {
+      margin-left: 220px;
+      padding: 20px;
+    }
+    .card {
+    width: 498px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      text-align: center;
+      position: relative;
+      left: 234px;
+      top: 19px;
+      
+    }
+    
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card h2 {
+      margin: 10px 0;
+    }
+
+    .card p {
+      color: #555;
+      font-size: 14px;
+    }
+
+    .card button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .card button:hover {
+      background: #0056b3;
+    }
+
+    .card1 {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      position: relative;
+      left: 231px;
+      top: 33px;
+      width: 1046px;  
+
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #007bff;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background: #f2f2f2;
+    }
+
+    .card1 button {
+    background: #131213;
+    color: #d8dce4;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .card1 button:hover {
+    background: #08adda;
+  }
+
+
+  </style>
+</head>
+<body>
+  
+  <div class="sidebar">
+    <h1 style="color: white;">Patient Panel</h1>
+    <a href="#">Dashboard</a>
+    <a href="{% url 'patient_profile'%}">Profile</a>
+    <a href="#">Book Appointment</a>
+    <a href="#">My Appintment</a>
+    <a href="#">Logout</a>
+  </div>
+ 
+
+  <div class="card1">
+    <h2>My Appointment</h2>
+    <a href=""><button>Book Appointment</button></a>
+    <table>
+      <tr>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>status</th>
+      </tr>
+      <tr>
+        <td>John</td>
+        <td>25</td>
+        <td>john@example.com</td>
+        <td>sss</td>
+      </tr>
+     
+    </table>
+  </div>
+
+
+   
+
+</body>
+</html>
+
+    
+
+  

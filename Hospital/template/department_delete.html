@@ -1,0 +1,250 @@
+<!-- <form method="post">
+    {% csrf_token %}
+    <lable>do you went to delete {{id}}</lable>
+
+    <input type="submit" value="save">
+</form> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delete Confirmation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #faf9f7;
+      --surface:   #ffffff;
+      --border:    #ece9e3;
+      --danger:    #c0392b;
+      --danger-bg: #fdf2f1;
+      --danger-border: #f5c6c2;
+      --danger-dark: #96281b;
+      --cancel:    #4a4a5a;
+      --cancel-bg: #f0eff4;
+      --text:      #1a1a24;
+      --muted:     #8a8a9a;
+      --radius:    16px;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(192,57,43,.06) 0%, transparent 60%);
+    }
+
+    /* ── card ── */
+    .card {
+      width: min(440px, 92vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 44px 40px 40px;
+      text-align: center;
+      box-shadow:
+        0 2px 4px rgba(0,0,0,.04),
+        0 20px 48px rgba(0,0,0,.09);
+      animation: popIn .45s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.94) translateY(16px); }
+      to   { opacity: 1; transform: scale(1)   translateY(0); }
+    }
+
+    /* ── icon ── */
+    .icon-wrap {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--danger-bg);
+      border: 2px solid var(--danger-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+
+    .icon-wrap svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* ── text ── */
+    .heading {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 12px;
+      letter-spacing: -.02em;
+    }
+
+    .message {
+      font-size: .95rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .message strong {
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    /* ── warning box ── */
+    .warning-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: .85rem;
+      color: var(--danger-dark);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .warning-box svg {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      color: var(--danger);
+    }
+
+    /* ── buttons ── */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-delete {
+      width: 100%;
+      padding: 14px;
+      background: var(--danger);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(192,57,43,.3);
+    }
+
+    .btn-delete:hover  {
+      background: var(--danger-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(192,57,43,.4);
+    }
+
+    .btn-delete:active {
+      transform: translateY(0);
+    }
+
+    .btn-cancel {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      background: var(--cancel-bg);
+      color: var(--cancel);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+
+    .btn-cancel:hover {
+      background: #e8e7ed;
+      transform: translateY(-1px);
+    }
+
+    /* ── divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: .8rem;
+      margin: 2px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- warning icon -->
+    <div class="icon-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2.2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6"/>
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+        <path d="M10 11v6M14 11v6"/>
+        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+      </svg>
+    </div>
+
+    <h1 class="heading">Delete Item</h1>
+
+    <p class="message">
+      Do you want to delete&nbsp;<strong>#&nbsp;{{ id }}</strong>?<br/>
+      This record will be permanently removed.
+    </p>
+
+    <div class="warning-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      This action cannot be undone. Please confirm before proceeding.
+    </div>
+
+    <div class="btn-group">
+      <form method="post">
+        {% csrf_token %}
+        <input class="btn-delete" type="submit" value="Yes, Delete It"/>
+      </form>
+
+      <div class="divider">or</div>
+
+      <a href="javascript:history.back()" class="btn-cancel">Cancel</a>
+    </div>
+
+  </div>
+
+</body>
+</html>

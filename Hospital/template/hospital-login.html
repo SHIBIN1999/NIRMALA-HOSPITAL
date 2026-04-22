@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedCare Hospital – Login</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #0B4F82;
+  --primary-light: #1A6FAF;
+  --accent: #1D9E75;
+  --accent-light: #E1F5EE;
+  --warm: #F7F9FC;
+  --text: #1a2332;
+  --muted: #5f7080;
+  --border: rgba(11,79,130,0.14);
+  --error: #c0392b;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* LEFT PANEL */
+.left-panel {
+  background: var(--primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.left-panel::before {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  border: 60px solid rgba(255,255,255,0.05);
+  bottom: -120px; left: -80px;
+}
+.left-panel::after {
+  content: '';
+  position: absolute;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  border: 40px solid rgba(255,255,255,0.05);
+  top: -60px; right: -60px;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; z-index: 1; }
+.logo-mark {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.logo-mark svg { width: 22px; height: 22px; }
+.brand-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px; color: #fff; letter-spacing: -0.3px;
+}
+
+.left-content { z-index: 1; }
+.left-content h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 38px; color: #fff; line-height: 1.2;
+  margin-bottom: 1.2rem; letter-spacing: -0.5px;
+}
+.left-content h2 em { font-style: italic; color: #9FE1CB; }
+.left-content p {
+  color: rgba(255,255,255,0.7);
+  font-size: 15px; line-height: 1.7; max-width: 340px;
+  margin-bottom: 2.5rem;
+}
+
+.feature-list { display: flex; flex-direction: column; gap: 14px; }
+.feature-item { display: flex; align-items: center; gap: 12px; }
+.feature-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.feature-icon svg { width: 18px; height: 18px; }
+.feature-text { font-size: 14px; color: rgba(255,255,255,0.85); }
+
+.left-bottom { z-index: 1; }
+.stats-row { display: flex; gap: 2rem; }
+
+.stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px; color: #fff;
+}
+.stat-label { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+/* RIGHT PANEL */
+.right-panel {
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+}
+
+.login-box { width: 100%; max-width: 400px; }
+
+.login-header { margin-bottom: 2.5rem; }
+.welcome-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--accent-light); color: var(--accent);
+  font-size: 12px; font-weight: 500; padding: 5px 12px;
+  border-radius: 20px; margin-bottom: 1rem;
+}
+.welcome-badge::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+}
+.login-header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 30px; color: var(--primary);
+  letter-spacing: -0.3px; margin-bottom: 6px;
+}
+.login-header p { font-size: 14px; color: var(--muted); }
+
+/* ROLE TABS */
+.role-tabs {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 8px; margin-bottom: 2rem;
+  background: var(--warm); border-radius: 12px; padding: 5px;
+}
+.role-tab {
+  padding: 9px 6px; border: none; border-radius: 9px;
+  background: transparent; cursor: pointer;
+  font-size: 13px; font-family: 'DM Sans', sans-serif;
+  color: var(--muted); font-weight: 400;
+  transition: all 0.2s; display: flex; align-items: center;
+  justify-content: center; gap: 5px;
+}
+.role-tab.active {
+  background: #fff; color: var(--primary); font-weight: 500;
+  box-shadow: 0 1px 4px rgba(11,79,130,0.1);
+}
+.role-tab svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+/* FORM */
+.form-group { margin-bottom: 1.1rem; }
+.form-group label {
+  display: block; font-size: 12px; font-weight: 500;
+  color: var(--muted); margin-bottom: 6px; letter-spacing: 0.02em;
+}
+.input-wrap { position: relative; }
+.input-wrap svg {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  width: 17px; height: 17px; color: var(--muted); pointer-events: none;
+}
+.input-wrap input {
+  width: 100%; padding: 11px 12px 11px 38px;
+  border: 1px solid var(--border); border-radius: 10px;
+  font-size: 14px; font-family: 'DM Sans', sans-serif;
+  color: var(--text); background: var(--warm);
+  outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-wrap input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(11,79,130,0.08);
+  background: #fff;
+}
+.input-wrap input::placeholder { color: #aab5bf; }
+.toggle-pass {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer;
+  color: var(--muted); padding: 0; display: flex;
+}
+.toggle-pass svg { width: 17px; height: 17px; }
+
+.form-options {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.remember {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 13px; color: var(--muted); cursor: pointer;
+}
+.remember input[type="checkbox"] {
+  width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer;
+}
+.forgot-link {
+  font-size: 13px; color: var(--primary);
+  text-decoration: none; font-weight: 500;
+}
+.forgot-link:hover { text-decoration: underline; }
+
+.btn-login {
+  width: 100%; background: var(--primary); color: #fff;
+  border: none; border-radius: 10px; padding: 13px;
+  font-size: 15px; font-family: 'DM Sans', sans-serif; font-weight: 500;
+  cursor: pointer; transition: background 0.2s, transform 0.1s;
+  letter-spacing: 0.01em;
+}
+.btn-login:hover { background: var(--primary-light); }
+.btn-login:active { transform: scale(0.99); }
+
+.divider {
+  display: flex; align-items: center; gap: 10px;
+  margin: 1.5rem 0; color: var(--muted); font-size: 12px;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; height: 0.5px; background: var(--border);
+}
+
+.btn-otp {
+  width: 100%; background: transparent; color: var(--primary);
+  border: 1px solid var(--border); border-radius: 10px; padding: 11px;
+  font-size: 14px; font-family: 'DM Sans', sans-serif; font-weight: 500;
+  cursor: pointer; transition: all 0.2s; display: flex;
+  align-items: center; justify-content: center; gap: 8px;
+}
+.btn-otp:hover { border-color: var(--primary); background: var(--warm); }
+.btn-otp svg { width: 17px; height: 17px; }
+
+.register-link {
+  text-align: center; margin-top: 2rem;
+  font-size: 13px; color: var(--muted);
+}
+.register-link a { color: var(--primary); font-weight: 500; text-decoration: none; }
+.register-link a:hover { text-decoration: underline; }
+
+.help-text {
+  text-align: center; margin-top: 1.5rem;
+  font-size: 12px; color: var(--muted);
+}
+.help-text a { color: var(--accent); text-decoration: none; }
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+  body { grid-template-columns: 1fr; }
+  .left-panel { display: none; }
+  .right-panel { padding: 2rem 1.5rem; min-height: 100vh; background: var(--warm); }
+  .login-box { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- LEFT PANEL -->
+<div class="left-panel">
+  <div class="brand">
+    <div class="logo-mark">
+      <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M11 2v18M2 11h18" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="brand-name">MedCare Hospital</span>
+  </div>
+
+  <div class="left-content">
+    <h2>Your <em>health</em>,<br>always connected</h2>
+    <p>Sign in to access your medical records, upcoming appointments, prescriptions, and more — all in one secure place.</p>
+
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="2" stroke="#9FE1CB" stroke-width="1.5"/><path d="M6 8h6M9 6v4" stroke="#9FE1CB" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <span class="feature-text">View and download medical reports</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#9FE1CB" stroke-width="1.5"/><path d="M9 5v4l2.5 2.5" stroke="#9FE1CB" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <span class="feature-text">Track upcoming appointments</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-8" stroke="#9FE1CB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="feature-text">Manage prescriptions &amp; billing</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 18 18" fill="none"><path d="M9 2l1.8 5h5.2l-4.2 3 1.6 5L9 12.4 4.6 15l1.6-5L2 7h5.2L9 2z" stroke="#9FE1CB" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="feature-text">Consult doctors via video call</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="left-bottom">
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-num">25K+</div>
+        <div class="stat-label">Active patients</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">120+</div>
+        <div class="stat-label">Specialists</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">99%</div>
+        <div class="stat-label">Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right-panel">
+  <div class="login-box">
+    <div class="login-header">
+      <div class="welcome-badge">Secure Portal</div>
+      <h1>LOGIN</h1>
+      <p>Sign in to your MedCare account to continue</p>
+    </div>
+
+   
+
+    <!-- FORM -->
+    <form method="post">
+      {% csrf_token %}    
+    <div class="form-group">
+      <label>Email address</label>
+      <div class="input-wrap">
+        <svg viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M2 7l7 4.5L16 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <input type="text" id="email" placeholder="enter your user name" name="username">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <div class="input-wrap">
+        <svg viewBox="0 0 18 18" fill="none"><rect x="3" y="8" width="12" height="8" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M6 8V6a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/></svg>
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password"name='password'>
+        <button class="toggle-pass" onclick="togglePassword()" type="button" title="Show/hide password">
+          <svg id="eye-icon" viewBox="0 0 18 18" fill="none"><ellipse cx="9" cy="9" rx="7" ry="4.5" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="9" r="2" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+      </div>
+    </div>
+    
+
+    <div class="form-options">
+      <label class="remember">
+        <input type="checkbox"> Remember me
+      </label>
+      <a href="#" class="forgot-link">Forgot password?</a>
+    </div>
+
+    <button class="btn-login" type="submit">Sign In</button>
+
+    <button class="btn-otp">
+      <svg viewBox="0 0 18 18" fill="none"><rect x="4" y="2" width="10" height="14" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M7 13h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="9" cy="9" r="1.5" fill="currentColor"/></svg>
+      Login with OTP
+    </button>
+
+    <p class="register-link">
+      New patient? <a href="{% url 'patient_signup' %}">Create an account</a>
+    </p>
+
+    <p class="help-text">
+      Need help? <a href="#">Contact support</a> or call <a href="tel:08001234567">0800-MED-CARE</a>
+    </p>
+  </div>
+</div>
+
+
+<script>
+function setRole(el) {
+  document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function togglePassword() {
+  const input = document.getElementById('password');
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+function handleLogin() {
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value.trim();
+  const btn = document.querySelector('.btn-login');
+
+  if (!email || !password) {
+    btn.textContent = 'Please fill in all fields';
+    btn.style.background = '#c0392b';
+    setTimeout(() => {
+      btn.textContent = 'Sign In';
+      btn.style.background = '';
+    }, 2000);
+    return;
+  }
+
+  btn.textContent = 'Signing in…';
+  btn.style.opacity = '0.8';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    btn.textContent = '✓ Welcome back!';
+    btn.style.background = '#1D9E75';
+    btn.style.opacity = '1';
+    setTimeout(() => {
+      btn.textContent = 'Sign In';
+      btn.style.background = '';
+      btn.disabled = false;
+    }, 2500);
+  }, 1500);
+}
+</script>
+</body>
+</html>
